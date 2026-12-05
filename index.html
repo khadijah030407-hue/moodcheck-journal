@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0fb">
+  <title>MoodCheck — My Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MoodCheck home">
+        <span class="brand-mark">☁</span>
+        <span><strong>MoodCheck</strong><small>your safe little space ♡</small></span>
+      </a>
+      <nav class="top-actions">
+        <button class="ghost-btn" id="exportBtn" type="button">Export data</button>
+        <button class="ghost-btn" id="accountBtn" type="button">Database: Local</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A MOMENT FOR YOURSELF</p>
+          <h1>Dear you,</h1>
+          <h2>How are you feeling today?</h2>
+          <p class="hero-sub">Take a breath. Your feelings deserve to be heard.</p>
+          <a class="hero-link" href="#journal">Write in your journal <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+          <div class="art-note">one day<br>at a time ♡</div>
+        </div>
+      </section>
+
+      <section class="dashboard section-card" id="dashboard">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR WEEKLY OVERVIEW</p><h2>Mood Dashboard <span>✦</span></h2></div>
+          <span class="subtle" id="weekLabel">Last 7 days</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">📖</span><strong id="totalEntries">0</strong><small>Total journals</small></article>
+          <article class="stat-card"><span class="stat-icon">🌷</span><strong id="weeklyEntries">0</strong><small>Last 7 days</small></article>
+          <article class="stat-card"><span class="stat-icon">💜</span><strong class="favorite-value" id="favoriteMood">—</strong><small>Most selected mood</small></article>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-heading"><div><h3>Your mood activity</h3><p>Number of journal entries each day</p></div><span class="chart-legend"><i></i> Entries</span></div>
+          <div class="chart" id="weeklyChart" role="img" aria-label="Journal entries over the last seven days"></div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <section class="section-card journal-card" id="journal">
+          <div class="section-heading">
+            <div><p class="eyebrow">A LITTLE SPACE TO REFLECT</p><h2>My Journal <span>✍️</span></h2><p class="section-description">Write what is on your mind. There is no right or wrong way.</p></div>
+          </div>
+          <form id="journalForm">
+            <input type="hidden" id="entryId">
+            <label class="field-label">Today's mood</label>
+            <div class="mood-grid" id="moodPicker">
+              <button class="mood-option selected" type="button" data-mood="Happy"><span>😊</span><small>Happy</small></button>
+              <button class="mood-option" type="button" data-mood="Calm"><span>😌</span><small>Calm</small></button>
+              <button class="mood-option" type="button" data-mood="Okay"><span>😐</span><small>Okay</small></button>
+              <button class="mood-option" type="button" data-mood="Tired"><span>😴</span><small>Tired</small></button>
+              <button class="mood-option" type="button" data-mood="Sad"><span>🥺</span><small>Sad</small></button>
+              <button class="mood-option" type="button" data-mood="Anxious"><span>😟</span><small>Anxious</small></button>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="entryDate" class="field-label">Date</label><input id="entryDate" type="date" required></div>
+              <div class="field"><label for="entryTitle" class="field-label">Journal title</label><input id="entryTitle" type="text" maxlength="80" placeholder="A little note to myself..." required></div>
+            </div>
+            <div class="field"><label for="entryContent" class="field-label">Your thoughts</label><textarea id="entryContent" rows="5" maxlength="3000" placeholder="Start writing here..." required></textarea><div class="char-count"><span id="charCount">0</span>/3000</div></div>
+            <div class="form-actions"><button class="primary-btn" type="submit" id="saveEntryBtn">Save my journal ♡</button><button class="text-btn hidden" type="button" id="cancelEditBtn">Cancel edit</button></div>
+            <p class="form-message" id="formMessage" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <aside class="section-card side-card">
+          <div class="section-heading compact"><div><p class="eyebrow">GENTLE REMINDER</p><h2>A note for you</h2></div><span>🌱</span></div>
+          <blockquote>“You don't have to have everything figured out today.”</blockquote>
+          <p class="side-note">Checking in with yourself is already a meaningful step. Your journal is a private space for reflection.</p>
+          <div class="privacy-note"><span>🔒</span><div><strong>Your space, your pace</strong><small>Keep personal details private. This demo stores entries in this browser unless you connect a database.</small></div></div>
+        </aside>
+      </section>
+
+      <section class="section-card entries-section" id="entries">
+        <div class="section-heading entries-heading">
+          <div><p class="eyebrow">LOOK BACK GENTLY</p><h2>My Entries <span>♡</span></h2><p class="section-description">Every entry is a small record of your day.</p></div>
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your journal..."></div>
+        </div>
+        <div class="filter-row"><label for="moodFilter">Filter mood</label><select id="moodFilter"><option value="All">All moods</option><option>Happy</option><option>Calm</option><option>Okay</option><option>Tired</option><option>Sad</option><option>Anxious</option></select><span id="entryCount" class="subtle">0 entries</span></div>
+        <div id="entriesList" class="entries-list"></div>
+        <div id="emptyState" class="empty-state"><span>🌷</span><h3>Your journal starts here</h3><p>Choose a mood and write your first entry above.</p></div>
+      </section>
+
+      <section class="section-card calendar-section" id="calendar">
+        <div class="section-heading"><div><p class="eyebrow">YOUR LITTLE TIMELINE</p><h2>Mood Calendar <span>🗓️</span></h2><p class="section-description">A simple view of the days you checked in.</p></div><div class="calendar-controls"><button id="prevMonth" class="round-btn" aria-label="Previous month">‹</button><strong id="monthLabel"></strong><button id="nextMonth" class="round-btn" aria-label="Next month">›</button></div></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div class="calendar-legend"><span>● Journal saved</span><span>Selected day details appear below</span></div>
+        <p id="calendarDetail" class="calendar-detail">Choose a day with a dot to view its entry.</p>
+      </section>
+    </main>
+    <footer><span>☁ MoodCheck</span><span>Made for reflection, one day at a time ♡</span></footer>
+  </div>
+
+  <dialog id="accountDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Close">×</button></form>
+    <p class="eyebrow">OPTIONAL CLOUD DATABASE</p><h2>Connect Supabase</h2>
+    <p class="modal-copy">The app works immediately in local mode. To sync entries online, add your Supabase project URL and anon public key below. Never use a service-role key in a browser.</p>
+    <label class="field-label" for="supabaseUrl">Project URL</label><input id="supabaseUrl" type="url" placeholder="https://your-project.supabase.co">
+    <label class="field-label" for="supabaseKey">Anon public key</label><input id="supabaseKey" type="password" placeholder="Supabase anon/public key">
+    <label class="field-label" for="supabaseEmail">Email</label><input id="supabaseEmail" type="email" placeholder="you@example.com">
+    <label class="field-label" for="supabasePassword">Password</label><input id="supabasePassword" type="password" placeholder="At least 6 characters">
+    <div class="modal-actions"><button id="connectBtn" type="button" class="primary-btn">Sign in / create account</button><button id="localModeBtn" type="button" class="text-btn">Continue in local mode</button></div>
+    <p id="dbMessage" class="form-message" aria-live="polite"></p>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
